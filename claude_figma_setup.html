@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set up Claude Code + Figma</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #1a1a1a; min-height: 100vh; }
+
+  .hero { text-align: center; padding: 64px 24px 48px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: #f0f0f0; border: 1px solid #e0e0e0; border-radius: 999px; padding: 4px 14px; font-size: 13px; color: #555; margin-bottom: 20px; }
+  .hero h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.5px; color: #111; margin-bottom: 12px; }
+  .hero p { font-size: 17px; color: #666; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+  .steps { max-width: 680px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .step { display: flex; gap: 24px; }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-num { width: 36px; height: 36px; border-radius: 50%; background: #111; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-line { width: 1px; background: #e0e0e0; flex: 1; margin: 6px 0; min-height: 20px; }
+  .step:last-child .step-line { display: none; }
+
+  .step-body { padding: 0 0 40px; flex: 1; padding-top: 4px; }
+  .step-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+  .step-title { font-size: 20px; font-weight: 600; color: #111; margin-bottom: 8px; }
+  .step-desc { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 20px; }
+
+  .substep { margin-bottom: 16px; }
+  .substep-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .substep-dot { width: 6px; height: 6px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
+  .substep-label { font-size: 14px; font-weight: 500; color: #333; }
+  .substep-note { font-size: 13px; color: #777; line-height: 1.5; margin-left: 14px; margin-bottom: 8px; }
+
+  .code-block { background: #111; border-radius: 10px; padding: 0; overflow: hidden; margin-left: 14px; }
+  .code-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #2a2a2a; }
+  .code-dots { display: flex; gap: 5px; }
+  .code-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3a; }
+  .code-lang { font-size: 11px; color: #555; font-family: monospace; }
+  .code-inner { padding: 12px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .code-inner code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: #e8e8e8; line-height: 1.6; word-break: break-all; flex: 1; }
+  .copy-btn { flex-shrink: 0; background: #2a2a2a; border: 1px solid #3a3a3a; color: #aaa; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; transition: background 0.15s, color 0.15s; white-space: nowrap; font-family: inherit; }
+  .copy-btn:hover { background: #333; color: #fff; }
+  .copy-btn.copied { background: #1a3a2a; border-color: #2a5a3a; color: #5cca8a; }
+
+  .callout { background: #f5f5f5; border-left: 3px solid #ddd; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; color: #666; line-height: 1.5; margin-left: 14px; margin-top: 8px; }
+  .callout strong { color: #444; font-weight: 500; }
+
+  .cta { text-align: center; padding: 0 24px 80px; }
+  .cta-box { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; padding: 36px 32px; }
+  .cta-box h2 { font-size: 22px; font-weight: 600; color: #111; margin-bottom: 8px; }
+  .cta-box p { font-size: 15px; color: #666; margin-bottom: 24px; line-height: 1.6; }
+  .cta-btn { display: inline-block; background: #111; color: #fff; text-decoration: none; border-radius: 8px; padding: 12px 28px; font-size: 15px; font-weight: 500; transition: background 0.15s; }
+  .cta-btn:hover { background: #333; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="#999"/><path d="M6 3.5v3l2 1" stroke="#999" stroke-linecap="round"/></svg>
+    ~5 minutes
+  </div>
+  <h1>Set up Claude Code + Figma</h1>
+  <p>Connect Claude to your terminal and Figma workspace in three simple steps.</p>
+</div>
+
+<div class="steps">
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">1</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-label">Step 1</div>
+      <div class="step-title">Install Claude Code</div>
+      <div class="step-desc">Run the install script in your terminal. This downloads Claude Code and adds it to your system.</div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Run the install command</div></div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">terminal</span></div>
+          <div class="code-inner">
+            <code>curl -fsSL https://claude.ai/install.sh | bash</code>
+            <button class="copy-btn" onclick="copyCode(this, 'curl -fsSL https://claude.ai/install.sh | bash')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Log in and select your preferences</div></div>
+        <div class="substep-note">After installing, a browser window will open. Sign in with your Anthropic account and follow the on-screen prompts.</div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Start Claude</div></div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">terminal</span></div>
+          <div class="code-inner">
+            <code>claude</code>
+            <button class="copy-btn" onclick="copyCode(this, 'claude')">Copy</button>
+          </div>
+        </div>
+        <div class="callout"><strong>Tip:</strong> You should see a Claude prompt appear. Type <code style="background:#e8e8e8;padding:1px 5px;border-radius:3px;font-size:12px;">/exit</code> to return to your normal terminal at any time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">2</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-label">Step 2</div>
+      <div class="step-title">Connect Figma via MCP</div>
+      <div class="step-desc">MCP (Model Context Protocol) lets Claude talk to Figma. Create a work folder, then register the Figma MCP server.</div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Create your work folder and open it in terminal</div></div>
+        <div class="substep-note">In Finder, create a new folder where you'll keep your projects. Then drag it into your terminal to open it, or use:</div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">terminal</span></div>
+          <div class="code-inner">
+            <code>mkdir my-project && cd my-project</code>
+            <button class="copy-btn" onclick="copyCode(this, 'mkdir my-project && cd my-project')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Add the Figma MCP server</div></div>
+        <div class="substep-note">This registers Figma as a tool Claude can access. Paste the full command below:</div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">terminal</span></div>
+          <div class="code-inner">
+            <code>claude mcp add --transport http figma-remote-mcp https://mcp.figma.com/mcp</code>
+            <button class="copy-btn" onclick="copyCode(this, 'claude mcp add --transport http figma-remote-mcp https://mcp.figma.com/mcp')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Restart Claude</div></div>
+        <div class="substep-note">Press the keys below to stop Claude, then run it again so it picks up the new MCP connection.</div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">keyboard shortcut</span></div>
+          <div class="code-inner">
+            <code>Ctrl + C</code>
+            <button class="copy-btn" onclick="copyCode(this, 'claude')">Copy restart cmd</button>
+          </div>
+        </div>
+        <div class="callout"><strong>Then run</strong> <code style="background:#e8e8e8;padding:1px 5px;border-radius:3px;font-size:12px;">claude</code> again to restart.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">3</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-label">Step 3</div>
+      <div class="step-title">Install the Figma plugin</div>
+      <div class="step-desc">The final step installs the official Claude plugin inside Figma, so Claude can read and interact with your designs.</div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Install the plugin</div></div>
+        <div class="substep-note">Run this command in your terminal:</div>
+        <div class="code-block">
+          <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">terminal</span></div>
+          <div class="code-inner">
+            <code>claude plugin install figma@claude-plugins-official</code>
+            <button class="copy-btn" onclick="copyCode(this, 'claude plugin install figma@claude-plugins-official')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep">
+        <div class="substep-header"><div class="substep-dot"></div><div class="substep-label">Authorise the plugin</div></div>
+        <div class="substep-note">You'll be prompted to enter an auth code. Follow the instructions in the terminal — it'll open a Figma auth window in your browser.</div>
+        <div class="callout"><strong>Done!</strong> Once authorised, Claude can now access your Figma files. Open a file in Figma and try asking Claude about your designs.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta">
+  <div class="cta-box">
+    <h2>You're all set</h2>
+    <p>Claude Code is connected to Figma. Open a Figma file and start asking Claude to read, describe, or build from your designs.</p>
+    <a href="https://claude.ai" class="cta-btn">Open Claude →</a>
+  </div>
+</div>
+
+<script>
+function copyCode(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
